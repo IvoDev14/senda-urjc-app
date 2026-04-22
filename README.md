@@ -1,73 +1,108 @@
-# React + TypeScript + Vite
+# Senda URJC — Prototipo de Aplicación Móvil
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> ⚠️ **Este repositorio contiene un prototipo de interfaz de usuario** desarrollado con fines académicos para la asignatura de AIR (Universidad Rey Juan Carlos). No es una aplicación en producción.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ¿Qué es Senda URJC?
 
-## React Compiler
+**Senda URJC** es una aplicación móvil conceptual orientada a mejorar la **seguridad y movilidad** en el campus universitario de Móstoles (URJC). Permite a los estudiantes:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 🗺️ Trazar rutas seguras e iluminadas por el campus
+- 👫 Activar el modo **"Voy Contigo"** para compartir su trayecto en tiempo real
+- 🚨 Lanzar una **alerta de emergencia** con temporizador automático
+- 📋 Consultar y responder solicitudes de acompañamiento en el **Tablón de Apoyo**
+- 📊 Comparar rutas por puntuación de seguridad (iluminación, afluencia, estado)
+- ⚠️ Reportar incidencias de forma anónima
+- 👤 Gestionar perfil y preferencias de la cuenta
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Pantallas del prototipo
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Pantalla | Ruta |
+|---|---|
+| Mapa principal | `/` |
+| Modo Voy Contigo | `/voy-contigo` |
+| Alerta de Emergencia | `/emergency` |
+| Tablón de Voluntarios | `/volunteers` |
+| Comparador de Rutas | `/comparator` |
+| Reportar Incidencia | `/report` |
+| Perfil de Usuario | `/profile` |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Stack tecnológico
+
+- **React 19** + **TypeScript**
+- **Vite** — servidor de desarrollo y bundler
+- **Tailwind CSS v4** — estilos con tema personalizado URJC
+- **React Router v7** — navegación entre pantallas
+- **Material Symbols** — iconografía (Google)
+- **Google Fonts** — Inter (cuerpo) + Gill Sans (marca)
+
+---
+
+## Cómo ejecutarlo localmente
+
+### Requisitos previos
+
+- Node.js ≥ 18
+- npm ≥ 9
+
+### Instalación y arranque
+
+```bash
+# 1. Clonar o acceder al directorio del proyecto
+cd senda-urjc-app
+
+# 2. Instalar dependencias (solo la primera vez)
+npm install
+
+# 3. Arrancar el servidor de desarrollo
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Abre tu navegador en **http://localhost:5173** y se recomienda usar las **DevTools** (F12 → Toggle Device Toolbar) para simular la vista de un dispositivo móvil (ej. iPhone 14 Pro, Pixel 7).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Build de producción (opcional)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
+npm run preview
 ```
+
+---
+
+## Estructura del proyecto
+
+```
+senda-urjc-app/
+├── src/
+│   ├── components/
+│   │   └── BottomNav.tsx       # Barra de navegación inferior compartida
+│   ├── pages/
+│   │   ├── Home.tsx            # Pantalla principal (mapa)
+│   │   ├── VoyContigo.tsx      # Modo seguimiento de ruta
+│   │   ├── EmergencyAlert.tsx  # Alerta de emergencia
+│   │   ├── VolunteersBoard.tsx # Tablón de apoyo
+│   │   ├── RouteComparator.tsx # Comparador de rutas
+│   │   ├── ReportIncident.tsx  # Reportar incidencia
+│   │   └── UserProfile.tsx     # Perfil de usuario
+│   ├── App.tsx                 # Enrutador principal
+│   ├── main.tsx                # Punto de entrada
+│   └── index.css               # Tema global Tailwind
+├── index.html
+├── vite.config.ts
+└── package.json
+```
+
+---
+
+## Origen del diseño
+
+Las pantallas fueron generadas con **Google Stitch** a partir de requisitos funcionales de la aplicación. Este repositorio toma esos HTML estáticos y los convierte en un prototipo navegable con React + React Router.
+
+---
+
+*Proyecto académico — URJC · AIR · Curso 2025/26*
